@@ -29,8 +29,8 @@ jobs:
         run: mvn -B -ntp -DskipTests install
       - name: Configure build output
         run: echo 'RESOURCE-PATH=target/build-output' > project.properties
-      - name: Maven package
-        run: mvn -B -ntp clean package
+      - name: Maven package and tests with Byte Buddy Java 25 compatibility
+        run: mvn -B -ntp -DargLine=-Dnet.bytebuddy.experimental=true clean package
       - name: Upload plugin jar
         if: success()
         uses: actions/upload-artifact@v4
