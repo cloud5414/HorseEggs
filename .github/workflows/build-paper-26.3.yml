@@ -12,12 +12,21 @@ jobs:
         with:
           repository: snowpegeon/HorseEggs
           ref: Update26.3
+      - name: Checkout logger dependency
+        uses: actions/checkout@v4
+        with:
+          repository: teruteru128/logger
+          ref: 4a8759d42741d123ef482d301693c67da3ce985a
+          path: logger-src
       - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
           cache: maven
+      - name: Install logger dependency to local Maven repository
+        working-directory: logger-src
+        run: mvn -B -ntp -DskipTests install
       - name: Configure build output
         run: echo 'RESOURCE-PATH=target/build-output' > project.properties
       - name: Maven package
